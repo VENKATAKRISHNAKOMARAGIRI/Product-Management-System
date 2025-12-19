@@ -1,0 +1,381 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: wheat;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        h1 i {
+            color: #3498db;
+        }
+
+        .tagline {
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-container {
+            background: wheat;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .form-container h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #Form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            color: #2c3e50;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group label i {
+            color: #3498db;
+            width: 20px;
+        }
+
+        #Form input[type="text"] {
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        #Form input[type="submit"] {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #Form input[type="submit"]:hover {
+            background: linear-gradient(135deg, #2980b9, #1f6394);
+        }
+
+        .table-container {
+            background: rosybrown;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .employee-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .employee-table thead {
+            background: #f8f9fa;
+        }
+
+        .employee-table th {
+            padding: 18px 15px;
+            color: #2c3e50;
+            font-weight: 600;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .employee-table tbody tr:hover {
+            background: #f0f8ff;
+        }
+
+        .employee-table td {
+            padding: 18px 15px;
+        }
+
+        .actions button {
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+
+        .emp-edit-btn {
+            background: #f39c12;
+            color: white;
+        }
+
+        .emp-delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Edit Modal */
+        #editModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        #editModal div {
+            background: wheat;
+            padding: 25px;
+            width: 400px;
+            border-radius: 10px;
+        }
+
+        #editForm input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        #editForm button {
+            padding: 10px;
+            width: 100%;
+            margin-top: 10px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .cancel-btn {
+            background: #e74c3c !important;
+        }
+
+
+        .employee-table img {
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+
+        .employee-table td img {
+            width: 80px !important;
+            height: 80px !important;
+            object-fit: cover;
+        }
+
+        .product-img-wrapper {
+            background: radial-gradient(at 30% 20%,
+                    rgba(58, 58, 58, 0.15) 0%,
+                    rgba(26, 26, 26, 0.15) 25%,
+                    rgba(10, 10, 10, 0.15) 70%),
+                radial-gradient(at 70% 80%,
+                    rgba(90, 90, 90, 0.15) 0%,
+                    rgba(26, 26, 26, 0.15) 35%,
+                    rgba(10, 10, 10, 0.15) 80%);
+            background-blend-mode: overlay;
+            padding: 6px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+
+        .employee-table tbody tr {
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+
+        .product-img-wrapper {
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-boxes"></i> Product Management System</h1>
+            <p class="tagline"><b>Add, manage and track your products efficiently</b></p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-container">
+                <h2><i class="fas fa-plus-circle"></i> <b>Add New Product</b></h2>
+
+                <form id="Form">
+                    <div class="input-group">
+                        <label><i class="fas fa-tag"></i> <b>Product Name</b></label>
+                        <input type="text" id="p_name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-align-left"></i> <b>Description</b></label>
+                        <input type="text" id="p_desc" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-layer-group"></i> <b>Category</b></label>
+                        <input type="text" id="p_cat" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-dollar-sign"></i> <b>Price</b></label>
+                        <input type="text" id="p_price" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-image"></i> <b>Image URL</b></label>
+                        <input type="text" id="p_img" required>
+                    </div>
+
+                    <input type="submit" value="Add Product">
+                </form>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2><i class="fas fa-list"></i> <b>Product List</b></h2>
+                    <span><b>Total:</b> <span id="product-count"><b>0</b></span></span>
+                </div>
+
+                <table class="employee-table">
+                    <thead>
+                        <tr>
+                            <th><b>ID</b></th>
+                            <th><b>Product</b></th>
+                            <th><b>Description</b></th>
+                            <th><b>Price</b></th>
+                            <th><b>Image</b></th>
+                            <th><b>Actions</b></th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employee-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="editModal">
+        <div>
+            <h2>Edit Product</h2>
+
+            <form id="editForm">
+                <label><b>Name</b></label>
+                <input type="text" id="edit_name" required>
+
+                <label><b>Description</b></label>
+                <input type="text" id="edit_desc" required>
+
+                <label><b>Price</b></label>
+                <input type="text" id="edit_price" required>
+
+                <label><b>Image URL</b></label>
+                <input type="text" id="edit_img" required>
+
+                <button type="submit"><b>Update</b></button>
+            </form>
+
+            <button class="cancel-btn"
+                onclick="document.getElementById('editModal').style.display='none'"><b>Cancel</b></button>
+        </div>
+    </div>
+
+    <script src="{% static 'home.js' %}"></script>
+
+</body>
+
+</html>
